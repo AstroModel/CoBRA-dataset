@@ -5,40 +5,38 @@ Dataset Generation for the Paper "Unveiling the Learning Trajectories of Logical
 
 Our dataset construction is grounded in the mathematical framework described in the accompanying paper. Formally, we define:
 
-Let \( C = \{c_1, c_2, \dots, c_n\} \) be a finite set of "quaternionic" colors. We define a binary operation:
+Let `C = {c₁, c₂, …, cₙ}` be a finite set of "quaternionic" colors. We define a binary operation:
 
-\[
-\otimes : c_i \times c_j \to c_k,
-\]
+```
+⊗ : cᵢ × cⱼ → cₖ,
+```
 
-such that for any \( c_i, c_j \in C \), the composition \( c_i \otimes c_j \) yields another element in \( C \). The specific binary combination rules are detailed in Appendix A of the paper. Crucially, this operation exhibits two key properties:
+such that for any `cᵢ, cⱼ ∈ C`, the composition `cᵢ ⊗ cⱼ` yields another element in `C`. Crucially, this operation exhibits two key properties:
 
 1.  **Non-commutativity**:
-    \[
-    c_i \otimes c_j \neq c_j \otimes c_i, \quad \forall i \neq j,
-    \]
+   ```
+   cᵢ ⊗ cⱼ ≠ cⱼ ⊗ cᵢ, ∀ i ≠ j,
+   ```
 
 2.  **Non-associativity**:
-    \[
-    (c_i \otimes c_j) \otimes c_k \neq c_i \otimes (c_j \otimes c_k), \quad \exists i, j, k.
-    \]
+   ```
+   (cᵢ ⊗ cⱼ) ⊗ cₖ ≠ cᵢ ⊗ (cⱼ ⊗ cₖ), ∃ i, j, k.
+   ```
 
 ## Reasoning Process Formalization
 
-The problem-solving process requires strict left-to-right computation. Given a sequence of colors \( S = [c_1, c_2 \dots c_n] \) of length \( n \), the computational process is formalized as:
+The problem-solving process requires strict left-to-right computation. Given a sequence of colors `S = [c₁, c₂, …, cₙ]` of length `n`, the computational process is formalized as:
 
-\[
-\begin{aligned}
-s & \to (c_1 \otimes c_2) \otimes c_3 * \otimes * c_n \\
-  & \to (c_{\text{ans}}^{1,2} \otimes c_3) * \otimes * c_n \\
-  & \vdots \\
-  & \to c_{\text{final}}
-\end{aligned}
-\]
+```
+s → (c₁ ⊗ c₂) ⊗ c₃ ⊗ … ⊗ cₙ
+  → (c_ans¹² ⊗ c₃) ⊗ … ⊗ cₙ
+  ⋮
+  → c_final
+```
 
 ## Complexity Modulation
 
-Task complexity is systematically modulated by varying sequence length \( n \). When processing sequences of length \( N \), the model performs exactly \( N - 1 \) reasoning iterations.
+Task complexity is systematically modulated by varying sequence length `n`. When processing sequences of length \( N \), the model performs exactly \( N - 1 \) reasoning iterations.
 
 # 📁 File Structure & Description
 ### Core Code File
